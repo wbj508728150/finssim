@@ -1,0 +1,31 @@
+apriltag_tracker:
+  ros__parameters:
+    image_topic: /finsrov/camera/image_raw
+    pose_topic: /finsrov/vision/pose_xy
+    status_topic: /finsrov/vision/status
+    frame_id: pool_world
+
+    # Parameters ported from the legacy ApriltagPose/write_bot_pose.cpp pipeline.
+    # The old C++ pipeline tried multiple AprilTag families and selected the family
+    # with the most detections in each frame.
+    tag_family: DICT_APRILTAG_25H9
+    tag_families:
+      - DICT_APRILTAG_16H5
+      - DICT_APRILTAG_25H9
+      - DICT_APRILTAG_36H10
+      - DICT_APRILTAG_36H11
+    target_tag_id: -1
+    target_tag_ids: [2, 3, 4]
+    marker_length_m: 0.098
+
+    camera_calibration_file: calibration/ir_apriltag_camera.yaml
+    homography_file: calibration/pool_homography.yaml
+    max_detection_age_sec: 0.2
+    covariance_xy: 0.0025
+    publish_debug_status: true
+
+    # Old C++ used CORNER_REFINE_SUBPIX with these values.
+    corner_refinement_method: CORNER_REFINE_SUBPIX
+    corner_refinement_win_size: 5
+    corner_refinement_max_iterations: 30
+    corner_refinement_min_accuracy: 0.05

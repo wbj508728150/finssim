@@ -1,0 +1,9 @@
+{
+  "/home/li2053/Desktop/outputs/demos_5_processed_full.zarr": {
+    "anchor_top_left": [108, 214],
+    "anchor_bottom_right": [116, 222],
+    "anchor_distance_m": 0.08,
+    "rgb_key": "camera",
+    "frame_index": 0
+  }
+}

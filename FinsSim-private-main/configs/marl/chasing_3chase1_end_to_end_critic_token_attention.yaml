@@ -1,0 +1,18 @@
+base_config: chasing_3_chase_1_end_to_end
+
+experiment:
+  name: chasing_end_to_end_critic_token_attention
+  seed: 42
+  tags:
+    - critic-ablation
+    - token-attention
+
+unity:
+  env_base_port: 3200
+
+trainer:
+  backend: marl
+  overrides:
+    critic_variant: token_attention
+    critic_attention_heads: 4
+    overwrite: true

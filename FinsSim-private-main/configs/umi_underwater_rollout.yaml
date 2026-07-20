@@ -1,0 +1,19 @@
+base_config: umi_underwater
+experiment:
+  name: umi_underwater_rollout
+  seed: 42
+  tags: [umi, imitation, underwater]
+unity:
+  env_path: null
+  num_envs: 1
+  env_base_port: 5005
+  time_scale: 1.0
+  no_graphics: true
+trainer:
+  backend: umi
+  overrides:
+    policy_host: localhost
+    policy_port: 8766
+    steps_per_inference: 8
+    action_output: thrusters8
+    max_steps: 1000

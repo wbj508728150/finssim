@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finssim-umi"
+version = "0.1.0"
+description = "UMI imitation-policy adapter backend for FinsSim."
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "finssim-core",
+    "numpy>=1.23",
+    "pyyaml>=6,<7",
+    "tyro>=0.9",
+    "pyzmq>=25",
+]
+
+[project.scripts]
+finssim-umi = "finssim_umi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["finssim_umi*"]

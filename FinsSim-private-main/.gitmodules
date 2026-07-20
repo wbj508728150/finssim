@@ -1,0 +1,6 @@
+[submodule "python/finssim_rl"]
+	path = python/finssim_rl
+	url = https://github.com/IWIN-FINS/finssim_rl_private.git
+[submodule "python/finssim_marl"]
+	path = python/finssim_marl
+	url = https://github.com/IWIN-FINS/finssim_marl_private.git

@@ -1,0 +1,30 @@
+demos_dir: /home/li2053/Desktop/demos_5
+output_zarr: /home/li2053/Desktop/outputs/demos_5_processed_full_112.zarr
+video_globs:
+  - "*.mov"
+  - "*.MOV"
+  - "*.mp4"
+  - "*.MP4"
+
+warp:
+  target_size: [640, 480]
+  cam1_intrinsics_json: /home/li2053/Desktop/iphone2zarr/calibration_intrinsics_15.json
+  cam2_intrinsics_json: /home/li2053/Desktop/iphone2zarr/calibration_intrinsics.json
+  mode: plane_z
+  plane_z: 2.0
+  extrinsic_direction: cam2_to_cam1
+  t: [-0.07, -0.25, -0.0]
+
+overlay:
+  mask_path: /home/li2053/Desktop/Underwater_preprocessing/width_detection/mask.png
+  alpha: 1.0
+
+cam_gripper_crop:
+  top_left: [1300, 1650]
+  bottom_right: [2150, 2150]
+
+camera_1_resize: [112, 112]
+
+zarr:
+  chunk_len: 100
+  overwrite: false

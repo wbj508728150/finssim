@@ -1,0 +1,17 @@
+base_config: chasing_3_chase_1_end_to_end
+
+experiment:
+  name: chasing_end_to_end_critic_geometric
+  seed: 42
+  tags:
+    - critic-ablation
+    - geometric
+
+unity:
+  env_base_port: 3300
+
+trainer:
+  backend: marl
+  overrides:
+    critic_variant: geometric
+    overwrite: true

@@ -1,0 +1,41 @@
+# Placeholder calibration. Replace image/world point pairs with measured pool calibration.
+# image_points are pixel coordinates [u, v]. world_points are pool coordinates [x_m, y_m].
+# ==== old C++ data ====
+# image_points:
+#   - [0.0, 0.0]
+#   - [1280.0, 0.0]
+#   - [1280.0, 720.0]
+#   - [0.0, 720.0]
+# world_points:
+#   - [0.0, 0.0]
+#   - [2.0, 0.0]
+#   - [2.0, 1.125]
+#   - [0.0, 1.125]
+
+# ==== new data from measurements on 2024-06-19 ===
+# image_points:
+#   - [670, 340]
+#   - [902.0, 414.0]
+#   - [492.0, 358.0]
+#   - [1208.0, 572.0]
+#   - [1270, 340]
+# world_points:
+#   - [0.0, 0.950]
+#   - [0.390, 0.860]
+#   - [-0.240, 0.96]
+#   - [0.96, 0.6]
+#   - [1.40, 0.95]
+
+# ==== New human calculated data from measurements on 2024-06-20 ===
+image_points:
+  - [1280, 720]
+  - [1280, 0]
+  - [0, 720]
+  - [0, 0]
+  - [640, 360]
+world_points:
+  - [1.0248, 0.4864]
+  - [1.0248, 1.3648]
+  - [-1.1256, 0.4864]
+  - [-1.1256, 1.3648]
+  - [-0.0504, 0.9256]

@@ -1,0 +1,9 @@
+# Copy to local_paths.yaml and edit for your machine.
+
+dataset_paths:
+  - /absolute/path/to/onland_200_processed.zarr
+  - /absolute/path/to/onland_230_processed.zarr
+
+dataset_path: /absolute/path/to/onland_200_processed.zarr
+
+save_dir: ./checkpoints/affordance_depth_unet_local

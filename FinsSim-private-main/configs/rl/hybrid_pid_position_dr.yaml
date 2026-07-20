@@ -1,0 +1,22 @@
+base_config: hybrid_pid_pose_residual
+
+experiment:
+  name: hybrid_pid_position_dr
+  seed: 42
+  tags:
+    - hybrid_pid
+    - position_control
+    - domain_randomization
+
+unity:
+  env_path: /home/fins/UnderwaterSim/Code/FinsSim/artifacts/unity_builds/rl/linux/ControlForPosition.x86_64
+  num_envs: 1
+  env_base_port: 5355
+  port_offset: 0
+  time_scale: 1.0
+  no_graphics: false
+
+trainer:
+  backend: rl
+  overrides:
+    overwrite: true

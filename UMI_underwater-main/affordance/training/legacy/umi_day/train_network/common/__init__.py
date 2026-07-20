@@ -1,0 +1,2 @@
+"""Affordance training common modules."""
+

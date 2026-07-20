@@ -1,0 +1,46 @@
+motion_controller:
+  ros__parameters:
+    vehicle_name: FinsROV
+    backend_name: traditional_pid_position
+    checkpoint_path: ""
+    device: auto
+    control_rate_hz: 20.0
+    position_tolerance: 0.15
+    orientation_tolerance_deg: 10.0
+    velocity_tolerance: 0.05
+    use_target_orientation: false
+    stop_on_goal_reached: true
+    controller_frame_id: controller_world
+
+    # ROS FLU/ENU -> controller xyz remap.
+    # Default means:
+    # controller.x = ros.x
+    # controller.y = ros.z
+    # controller.z = ros.y
+    ros_to_controller_basis_indices: [0, 2, 1]
+    ros_to_controller_basis_signs: [1.0, 1.0, 1.0]
+
+    pwm_topic: /finsrov/thrusters_out
+    odom_topic: ""
+    pose_topic: /finsrov/pose
+    imu_topic: /finsrov/imu_link
+    depth_topic: /finsrov/depth_link
+    dvl_topic: /finsrov/dvl_link
+    state_status_topic: /finsrov/state/status
+    require_fusion_ready: true
+    state_timeout_sec: 0.5
+    allowed_vision_modes: [fresh, coast, hold]
+
+    command_position_world_topic: /motion_controller/command/position_world
+    command_position_body_topic: /motion_controller/command/position_body
+    command_pose_body_topic: /motion_controller/command/pose_body
+    command_velocity_body_topic: /motion_controller/command/velocity_body
+    command_cancel_topic: /motion_controller/command/cancel
+    reset_topic: /finsrov/reset
+    reset_service_name: /motion_controller/reset_vehicle
+    status_active_pose_topic: /motion_controller/status/active_pose
+    status_error_body_topic: /motion_controller/status/error_body
+    status_reached_topic: /motion_controller/status/reached
+
+    position_outer_loop_kp: [0.8, 0.6, 0.8]
+    max_body_velocity: [0.30, 0.20, 0.30]

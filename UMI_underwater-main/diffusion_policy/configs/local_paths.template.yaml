@@ -1,0 +1,10 @@
+# Copy to local_paths.yaml and edit before training.
+
+task:
+  dataset_path: /absolute/path/to/combined_rechunked.zarr
+
+logging:
+  mode: online
+
+multi_run:
+  run_dir: data/outputs/local/${now:%Y.%m.%d}/${now:%H.%M.%S}_${name}_${task_name}

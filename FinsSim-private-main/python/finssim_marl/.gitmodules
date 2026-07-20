@@ -1,0 +1,3 @@
+[submodule "third_party/cleanmarl"]
+	path = third_party/cleanmarl
+	url = https://github.com/IWIN-FINS/cleanmarl.git

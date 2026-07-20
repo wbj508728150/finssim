@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Artifacts
+checkpoints/
+outputs/
+runs/
+wandb/
+**/outputs/
+**/wandb/
+**/__pycache__/
+*.ckpt
+*.pt
+*.pth
+
+# Data
+*.zarr.zip
+*.log
+
+# OS/editor
+.DS_Store
+*.swp

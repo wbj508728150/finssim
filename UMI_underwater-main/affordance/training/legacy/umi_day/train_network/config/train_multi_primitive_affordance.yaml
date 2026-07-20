@@ -1,0 +1,81 @@
+# Hydra configuration for multi-primitive affordance training
+
+defaults:
+  - _self_
+  - task/shape_meta/obs: affordance_rgb_keypoint
+  - override hydra/launcher: basic
+
+# === DATASET CONFIGURATION ===
+dataset_path: /local/real/rrzhang/projects/data/2025-10-20-affordance/session/replay_buffer_session.zarr.zip
+load_into_memory: false  # If true, load full dataset into RAM (requires large memory)
+resume_from: null        # Path to checkpoint to resume training from (null to start fresh)
+
+# === INPUT CONFIGURATION ===
+input_type: rgb         # Input type: 'rgb' (only option currently)
+num_primitives: 1       # Number of action primitives (public paper path default)
+resize_to: null         # Resize images to this resolution [H, W] (e.g., [112, 112] for faster training, null for original 224x224)
+
+# === MODEL CONFIGURATION ===
+model_type: simple      # Public pipeline supports only 'simple' (U-Net)
+model:
+  use_lightweight_model: true  # Use smaller model architecture
+  base_channels: 64      # Number of base channels
+  depth: 4               # Depth of UNet
+
+# === TRAINING PARAMETERS ===
+batch_size: 128        # Batch size for training
+epochs: 50             # Number of training epochs
+validation_ratio: 0.05 # Validation split ratio
+repeat: 10             # Data repetition factor
+seed: 42               # Random seed
+
+# === OPTIMIZATION ===
+optimizer:
+  lr: 1e-3              # Learning rate
+
+mixed_precision: bf16   # Mixed precision training
+max_grad_norm: 1.0      # Gradient clipping
+scheduler_patience: 15  # Learning rate scheduler patience
+
+# Balanced loss weights
+loss:
+  lit_weight: 0.5       # Weight for lit pixels (1)
+  unlit_weight: 0.5     # Weight for unlit pixels (0)
+
+# === DATA LOADING ===
+num_workers: 16         # Number of data loading workers
+prefetch_factor: 4      # Prefetch factor
+pin_memory: true        # Pin memory for faster GPU transfer
+persistent_workers: true # Keep workers alive between epochs
+
+# === AUGMENTATION ===
+use_augmentation: true  # Enable data augmentation
+augmentation:
+  random_rotation: true
+  random_horizontal_flip: true
+  random_vertical_flip: true
+  random_crop: true
+  rotation_degrees: [-20, 20]
+  crop_scale: [0.7, 1.0]
+  crop_ratio: [0.8, 1.2]
+
+# === GOAL SAMPLING ===
+goal_sampling_strategy: episode_end  # Strategy for sampling goal frames
+
+# === MODEL SAVING ===
+save_dir: ./checkpoints/multi_primitive_affordance
+save_every_epochs: 10   # Save checkpoint every N epochs
+
+# === WANDB LOGGING ===
+logging:
+  project: umi_affordance_multiprimitive
+  entity: masked_umi
+  mode: online
+  name: ${now:%Y.%m.%d-%H.%M.%S}_simple_${input_type}
+  tags: ["multi-primitive", "affordance", "simple", "${input_type}"]
+  notes: "Training multi-primitive affordance model"
+
+# === HYDRA CONFIGURATION ===
+hydra:
+  run:
+    dir: ./outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

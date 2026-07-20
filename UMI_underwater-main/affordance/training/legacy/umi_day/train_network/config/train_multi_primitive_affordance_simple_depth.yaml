@@ -1,0 +1,199 @@
+# Hydra configuration for Simple U-Net multi-primitive affordance training (depth inputs)
+
+defaults:
+  - _self_
+  - task/shape_meta/obs: affordance_depth_keypoint
+  - override hydra/launcher: basic
+
+# === DATASET CONFIGURATION ===
+dataset_paths:
+    - /path/to/public_or_private/onland_dataset_1.zarr
+    - /path/to/public_or_private/onland_dataset_2.zarr
+load_into_memory: true  # Dataset is 1.3GB - small enough to fit in RAM
+test_dataset_path: null  # Optional test dataset
+include_test_episode_in_train: false
+
+# === INPUT CONFIGURATION ===
+input_type: depth
+input_key: data/camera0_main_depth
+num_primitives: 1
+resize_to: [112, 112]
+use_goal_difference: false
+depth_normalization:
+  enabled: true
+  clamp: true
+  include_test_dataset: true
+  global_min: 0  # Optional manual override; leave null to compute from datasets
+  global_max: 0.32257768511772156 # Optional manual override; leave null to compute from datasets
+
+# === MODEL CONFIGURATION ===
+model_type: simple
+use_lightweight_model: true
+base_channels: 64
+depth: 4
+compile_model: false
+
+# === TRAINING PARAMETERS ===
+batch_size: 64
+epochs: 200
+validation_ratio: 0.10
+repeat: 1
+seed: 42
+
+# === OPTIMIZATION ===
+optimizer:
+  lr: 1e-3
+
+mixed_precision: bf16
+max_grad_norm: 1.0
+lr_scheduler: warmup_cosine
+lr_warmup_steps: 1000
+lr_warmup_start_factor: 1.0e-3
+lr_min: 0.0
+gradient_accumulation_steps: 1
+
+# Balanced loss weights (adjusted for sparse keypoints)
+loss:
+  lit_weight: 0.2
+  unlit_weight: 0.8
+  sparsity_penalty:
+    enabled: false
+    weight: 5.0
+  spatial_softmax:
+    enabled: false
+    weight: 0.01
+    temperature: 1.0
+    use_smoothed_targets: false
+
+# === TARGET PROCESSING ===
+target_smoothing:
+  enabled: false
+  method: gaussian
+  sigma: 2.0
+  kernel_size: 9  # Optional; if unset, derived from sigma
+  clamp: true
+  visualize: true
+
+# === DATA LOADING ===
+num_workers: 16
+prefetch_factor: 12
+pin_memory: true
+persistent_workers: true
+
+# === AUGMENTATION ===
+use_augmentation: true
+val_center_crop: true
+debug_augmentation: false
+debug_save_dir: ./outputs/augmentation_debug
+augmentation:
+  geometric:
+    random_90_rotation: true
+    continuous_rotation: true
+    rotation_degrees: [-25, 25]
+
+    random_horizontal_flip: true
+    random_vertical_flip: true
+    random_crop: true
+    crop_scale: [0.8, 1.0]
+    crop_ratio: [0.9, 1.1]
+
+    optical_distortion: false
+    distort_limit: 0.01
+
+  photometric:
+    mode: none
+
+    color_jitter:
+      enabled: true
+      prob: 0.3
+      brightness: 0.5
+      contrast: 0.5
+      saturation: 0.3
+      hue: 0.1
+
+    underwater:
+      enabled: true
+      prob: 0.5
+      sync_current_goal: true
+
+      color_cast:
+        enabled: true
+        red_attenuation: [0.35, 0.45]
+        green_boost: [0.60, 2.56]
+        blue_boost: [0.85, 1.12]
+
+      haze:
+        enabled: true
+        strength: [0.15, 0.38]
+        water_color: [0.88, 0.43, 0.96]
+        depth_gradient: true
+
+      blur:
+        enabled: true
+        strength: [0.04, 0.08]
+        kernel_size: 10
+
+      noise:
+        enabled: true
+        std: [0.005, 0.01]
+
+      vignette:
+        enabled: true
+        strength: [0.0, 0.01]
+
+  depth:
+    enabled: true
+    clamp: true
+
+    scale:
+      enabled: true
+      prob: 0.5
+      range: [0.85, 1.15]
+
+    noise:
+      enabled: true
+      prob: 0.5
+      std: [0.0, 0.01]
+
+    dropout:
+      enabled: true
+      prob: 0.5
+      ratio: 0.02
+      fill: 0.0
+
+    blur:
+      enabled: true
+      prob: 0.3
+      kernel_size: 5
+      strength: [0.0, 0.15]
+
+# === GOAL SAMPLING ===
+goal_sampling_strategy: goal_end_random
+future_horizon_frames: 50
+
+# === MODEL SAVING ===
+save_dir: ./checkpoints/multi_primitive_affordance_simple_depth_24
+save_every_epochs: 5
+
+# === VISUALIZATION ===
+visualization:
+  depth_colormap: viridis
+
+# === COMPUTATION OPTIMIZATION ===
+ddp_broadcast_buffers: false
+ddp_find_unused_parameters: false
+ddp_bucket_cap_mb: 25
+
+# === WANDB LOGGING ===
+logging:
+  project: umi_underwater
+  entity: aquabot_umi
+  mode: online
+  name: ${now:%Y.%m.%d-%H.%M.%S}_simple_${input_type}
+  tags: ["multi-primitive", "affordance", "simple", "${input_type}"]
+  notes: "Training Simple U-Net for multi-primitive affordance"
+
+# === HYDRA CONFIGURATION ===
+hydra:
+  run:
+    dir: ./outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}

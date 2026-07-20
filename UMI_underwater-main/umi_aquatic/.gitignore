@@ -1,0 +1,10 @@
+data/
+training/outputs/
+**/checkpoints/
+**/gdino_checkpoints/
+*.ckpt
+*.pth
+*.pt
+*.mp4
+__pycache__/
+*.pyc

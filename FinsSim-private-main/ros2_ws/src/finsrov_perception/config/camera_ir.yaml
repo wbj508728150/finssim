@@ -1,0 +1,15 @@
+camera_capture:
+  ros__parameters:
+    device: /dev/v4l/by-id/usb-Generic_LRCP_USB3.0__U_200901010001-video-index0
+    width: 2560
+    height: 1440
+    fps: 25.0
+    fourcc: MJPG
+    frame_id: finsrov_overhead_ir_camera
+    image_topic: /finsrov/camera/image_raw
+    control_topic: /finsrov/camera/control
+    status_topic: /finsrov/camera/status
+    enabled: true
+    reopen_interval_sec: 1.0
+    status_rate_hz: 1.0
+    log_every_n: 120

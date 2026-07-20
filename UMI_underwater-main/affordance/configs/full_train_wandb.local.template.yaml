@@ -1,0 +1,21 @@
+# Copy to a local file (for example: /tmp/full_train_wandb.local.yaml) and edit.
+# Use with:
+# python -m affordance.cli train \
+#   --config affordance/configs/train_affordance_depth_unet.yaml \
+#   --local-overrides /tmp/full_train_wandb.local.yaml
+
+dataset_paths:
+  - /home/li2053/Desktop/outputs/demos_5_processed_full_112.zarr
+dataset_path: /home/li2053/Desktop/outputs/demos_5_processed_full_112.zarr
+
+# Full training behavior (paper-aligned defaults are from train_affordance_depth_unet.yaml).
+load_into_memory: true
+save_dir: /home/li2053/Desktop/outputs/affordance_checkpoints_demos5_full
+
+logging:
+  project: umi_underwater
+  entity: YOUR_WANDB_ENTITY
+  mode: online
+  name: demos5_full_affordance_depth_112
+  tags: [affordance, depth, demos5, full]
+  notes: Full training run on demos_5 with manual anchor-selected depth.

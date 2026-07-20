@@ -1,0 +1,8 @@
+unity:
+  env_path: null
+  num_envs: 1
+  env_base_port: 5005
+  port_offset: 0
+  time_scale: 10.0
+  no_graphics: true
+  seed: 42

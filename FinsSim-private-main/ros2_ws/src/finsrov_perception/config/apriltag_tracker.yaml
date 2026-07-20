@@ -1,0 +1,14 @@
+apriltag_tracker:
+  ros__parameters:
+    image_topic: /finsrov/camera/image_raw
+    pose_topic: /finsrov/vision/pose_xy
+    status_topic: /finsrov/vision/status
+    frame_id: pool_world
+    tag_family: DICT_APRILTAG_25H9
+    target_tag_id: -1
+    marker_length_m: 0.098
+    homography_file: calibration/pool_homography.yaml
+    camera_calibration_file: calibration/rgb_camera.yaml
+    max_detection_age_sec: 0.01
+    covariance_xy: 0.0025
+    publish_debug_status: true

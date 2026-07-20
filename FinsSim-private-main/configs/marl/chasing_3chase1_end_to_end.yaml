@@ -1,0 +1,18 @@
+base_config: chasing_3_chase_1_end_to_end
+
+experiment:
+  name: chasing_end_to_end
+  seed: 42
+  tags: []
+
+unity:
+  # num_envs: 1 test only
+  env_base_port: 3000
+
+trainer:
+  backend: marl
+  overrides: 
+    # num_eval_envs: 1 test only
+    overwrite: true
+  
+    

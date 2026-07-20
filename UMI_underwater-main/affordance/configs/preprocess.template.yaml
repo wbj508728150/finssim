@@ -1,0 +1,33 @@
+# Copy this file to preprocess.local.yaml and update all paths for your machine.
+# Used by: python -m affordance.cli preprocess -- --config /absolute/path/preprocess.local.yaml
+
+demos_dir: ./demos
+output_zarr: ./demos_processed.zarr
+video_globs:
+  - "*.mov"
+  - "*.MOV"
+  - "*.mp4"
+  - "*.MP4"
+
+warp:
+  target_size: [640, 480]
+  cam1_intrinsics_json: /absolute/path/to/calibration_intrinsics_15.json
+  cam2_intrinsics_json: /absolute/path/to/calibration_intrinsics.json
+  mode: plane_z
+  plane_z: 2.0
+  extrinsic_direction: cam2_to_cam1
+  t: [-0.07, -0.25, -0.0]
+
+overlay:
+  mask_path: /absolute/path/to/mask.png
+  alpha: 1.0
+
+cam_gripper_crop:
+  top_left: [1300, 1650]
+  bottom_right: [2150, 2150]
+
+camera_1_resize: [112, 112]
+
+zarr:
+  chunk_len: 100
+  overwrite: false

@@ -1,0 +1,17 @@
+base_config: chasing_3_chase_1_end_to_end
+
+experiment:
+  name: chasing_end_to_end_critic_multihead
+  seed: 42
+  tags:
+    - critic-ablation
+    - critic-multihead
+
+unity:
+  env_base_port: 3000
+
+trainer:
+  backend: marl
+  overrides:
+    critic_variant: critic_multihead
+    overwrite: true

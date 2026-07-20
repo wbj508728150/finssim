@@ -1,0 +1,21 @@
+base_config: hybrid_pid_pose_residual_random
+
+experiment:
+  name: direct_pid_random
+  seed: 42
+  tags:
+    - direct_pid
+    - random_init
+
+unity:
+  env_path: /home/fins/UnderwaterSim/Code/UnityProject/RLControl/build/ControlForPosition.x86_64
+  num_envs: 8
+  env_base_port: 5105
+  port_offset: 0
+  time_scale: 10.0
+  no_graphics: true
+
+trainer:
+  backend: rl
+  overrides:
+    overwrite: true
