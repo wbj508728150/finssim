@@ -15,6 +15,14 @@ dependencies = [
     "pyzmq>=25",
 ]
 
+[project.optional-dependencies]
+# Only needed for real Unity rollouts. Kept optional so config/adapter code and
+# the smoke tests stay importable without the mlagents stack. mlagents-envs pins
+# a narrow Python/numpy range, so install it in the runtime env that talks to Unity.
+unity = [
+    "mlagents-envs==1.1.0",
+]
+
 [project.scripts]
 finssim-umi = "finssim_umi.cli:main"
 

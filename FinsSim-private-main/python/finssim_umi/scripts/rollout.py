@@ -28,13 +28,7 @@ def _maybe_make_env(args: RolloutArgs, config):
     if not config.env_config.env_path:
         raise ValueError("No Unity environment path specified. Use --env-path or set it in config.")
 
-    try:
-        from finssim_rl.models import make_unity_env
-    except Exception as exc:
-        raise ImportError(
-            "UMI rollout currently reuses finssim_rl.models.make_unity_env. "
-            "Install or expose finssim_rl before running against Unity."
-        ) from exc
+    from finssim_umi.env import make_unity_env
 
     return make_unity_env(config.env_config.env_path, 0, config.env_config)()
 

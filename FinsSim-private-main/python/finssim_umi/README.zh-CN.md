@@ -43,8 +43,9 @@ python -m diffusion_policy.deployment.detached_policy_inference \
 finssim umi rollout -c configs/umi_underwater_rollout.yaml
 ```
 
-当前环境创建复用 `finssim_rl.models.make_unity_env`，所以真实 Unity rollout 需要 `finssim_rl`
-可 import，并且 `unity.env_path` 指向可运行的 Unity build。
+当前环境创建由 `finssim_umi.env.make_unity_env` 提供（自带实现，**不再依赖 `finssim_rl`**）。真实
+Unity rollout 需要安装可选依赖 `mlagents-envs`：`pip install 'finssim-umi[unity]'`，并且
+`unity.env_path` 指向可运行的 Unity build。
 
 ## 观测 / 动作契约
 
